@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fabricq_suite.menu_procplan" model="ir.ui.menu">
+        <field name="action" ref="fabricq_procurement_action"/>
+    </record>
+    <menuitem id="menu_fabricq_procurement" name="Iepirkumi plānā" parent="fabricq_suite.menu_procplan" action="fabricq_procurement_action" sequence="10"/>
+</odoo>

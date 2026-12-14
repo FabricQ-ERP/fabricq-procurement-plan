@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fabricq_procurement_view_list" model="ir.ui.view">
+        <field name="name">fabricq.procurement.list</field>
+        <field name="model">fabricq.procurement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="plan_year"/>
+                <field name="procedure"/>
+                <field name="cpv_code"/>
+                <field name="estimated_value"/>
+                <field name="planned_date"/>
+                <field name="user_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="fabricq_procurement_view_form" model="ir.ui.view">
+        <field name="name">fabricq.procurement.form</field>
+        <field name="model">fabricq.procurement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><field name="state" widget="statusbar" options="{'clickable': '1'}"/></header>
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="reference"/>
+                            <field name="plan_year"/>
+                            <field name="procedure"/>
+                            <field name="cpv_code"/>
+                        </group>
+                        <group>
+                            <field name="estimated_value"/>
+                            <field name="planned_date"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="fabricq_procurement_view_search" model="ir.ui.view">
+        <field name="name">fabricq.procurement.search</field>
+        <field name="model">fabricq.procurement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="cpv_code"/>
+                <field name="user_id"/>
+                <group>
+                    <filter name="group_plan_year" string="Plāna gads" context="{'group_by': 'plan_year'}"/>
+                    <filter name="group_procedure" string="Procedūra" context="{'group_by': 'procedure'}"/>
+                    <filter name="group_state" string="Statuss" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="fabricq_procurement_action" model="ir.actions.act_window">
+        <field name="name">Iepirkumi plānā</field>
+        <field name="res_model">fabricq.procurement</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Iepirkums: ieraksti vēl nav izveidoti</p></field>
+    </record>
+</odoo>
